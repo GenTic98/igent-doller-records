@@ -1,0 +1,21 @@
+
+{% extends 'records/base.html' %}
+{% block content %}
+<h3>Dashboard</h3>
+<div class="row mb-3">
+<div class="col"><div class="card"><div class="card-body">
+Overall Credit:<br>$ {{ overall_credit }}
+</div></div></div>
+<div class="col"><div class="card"><div class="card-body">
+Overall Debit:<br>$ {{ overall_debit }}
+</div></div></div>
+</div>
+<form method="post" class="mb-4">{% csrf_token %}{{ form.as_p }}
+<button class="btn btn-success">Add Record</button>
+</form>
+<table class="table table-bordered">
+<thead><tr><th>Category</th><th>Type</th><th>Description</th><th>Amount</th><th>Date</th></tr></thead>
+<tbody>{% for r in recent %}<tr>
+<td>{{r.category}}</td><td>{{r.tx_type}}</td><td>{{r.description}}</td><td>$ {{r.amount}}</td><td>{{r.tx_date}}</td>
+</tr>{% endfor %}</tbody></table>
+{% endblock %}
